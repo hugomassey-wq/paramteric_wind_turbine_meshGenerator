@@ -1,0 +1,92 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 3);
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform (0 0 3);
+    }
+
+
+     hubCapFront
+     {
+    	type            rotatingWallVelocity;
+    	origin          (0 0 0);
+    	axis            (0 0 1);     
+    	omega           0.2;         
+     }
+
+
+     hubCapRear
+     {
+        type            rotatingWallVelocity;
+        origin          (0 0 0);
+        axis            (0 0 1);
+        omega           0.2;
+    }
+
+    outlet
+    {
+        type            zeroGradient;
+    }
+    
+    turbineHubWall
+    {
+        type            movingWallVelocity;
+        value           uniform (0 0 0);
+    }
+
+    blade_0
+    {
+        type            movingWallVelocity;
+        value           uniform (0 0 0);
+    }
+
+    blade_1
+    {
+        type            movingWallVelocity;
+        value           uniform (0 0 0);
+    }
+
+    blade_2
+    {
+        type            movingWallVelocity;
+        value           uniform (0 0 0);
+    }
+
+
+    outerWalls              { type slip; }
+    upstreamWalls           { type slip; }
+    downstreamWalls         { type slip; }
+    rotatingAMI             { type cyclicAMI; }
+    fixedAMI                { type cyclicAMI; }
+    cylinders               { type cyclicAMI; }
+    bladeOuterCylinder      { type cyclicAMI; }
+    turbineInlet            { type cyclicAMI; }
+    interfaceUpInner        { type cyclicAMI; }
+    interfaceTurbInOuter    { type cyclicAMI; }
+    interfaceUpOuter        { type cyclicAMI; }
+    turbineOutlet           { type cyclicAMI; }
+    interfaceDownInner      { type cyclicAMI; }
+    interfaceTurbOutOuter   { type cyclicAMI; }
+    interfaceDownOuter      { type cyclicAMI; }
+
+    sectorLeft_0  { type cyclic; }
+    sectorLeft_1  { type cyclic; }
+    sectorLeft_2  { type cyclic; }
+    sectorRight_0 { type cyclic; }
+    sectorRight_1 { type cyclic; }
+    sectorRight_2 { type cyclic; }
+}
+// ************************************************************************* //

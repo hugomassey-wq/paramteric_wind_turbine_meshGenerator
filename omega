@@ -1,0 +1,78 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      omega;
+}
+dimensions      [0 0 -1 0 0 0 0];
+internalField   uniform 0.67;
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 0.67;
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+
+    // Rotating solid walls - wall functions
+    turbineHubWall
+    {
+        type            omegaWallFunction;
+        value           uniform 0.67;
+    }
+    hubCapFront
+    {
+        type            omegaWallFunction;
+        value           uniform 0.67;
+    }
+    hubCapRear
+    {
+        type            omegaWallFunction;
+        value           uniform 0.67;
+    }
+    blade_0
+    {
+        type            omegaWallFunction;
+        value           uniform 0.67;
+    }
+    blade_1
+    {
+        type            omegaWallFunction;
+        value           uniform 0.67;
+    }
+    blade_2
+    {
+        type            omegaWallFunction;
+        value           uniform 0.67;
+    }
+
+    outerWalls              { type zeroGradient; }
+    upstreamWalls           { type zeroGradient; }
+    downstreamWalls         { type zeroGradient; }
+
+    rotatingAMI             { type cyclicAMI; }
+    fixedAMI                { type cyclicAMI; }
+    cylinders               { type cyclicAMI; }
+    bladeOuterCylinder      { type cyclicAMI; }
+    turbineInlet            { type cyclicAMI; }
+    interfaceUpInner        { type cyclicAMI; }
+    interfaceTurbInOuter    { type cyclicAMI; }
+    interfaceUpOuter        { type cyclicAMI; }
+    turbineOutlet           { type cyclicAMI; }
+    interfaceDownInner      { type cyclicAMI; }
+    interfaceTurbOutOuter   { type cyclicAMI; }
+    interfaceDownOuter      { type cyclicAMI; }
+
+    sectorLeft_0  { type cyclic; }
+    sectorLeft_1  { type cyclic; }
+    sectorLeft_2  { type cyclic; }
+    sectorRight_0 { type cyclic; }
+    sectorRight_1 { type cyclic; }
+    sectorRight_2 { type cyclic; }
+}
+// ************************************************************************* //
