@@ -4,7 +4,7 @@ A Python-based parametric blockMesh generator for full-domain CFD simulation
 of a horizontal axis wind turbine (HAWT) in OpenFOAM. Produces a single 
 `blockMeshDict` file combining three independently constructed mesh regions.
 
-Developed for Hugo Massey as part of a Master's thesis project at University College Dublin
+Developed by Hugo Massey as part of a Master's thesis project at University College Dublin
 
 Mesh architecture
 
@@ -26,6 +26,7 @@ Usage Instructions
 5. Run all cells — writes `blockMeshDict` to your specified OpenFOAM case directory
 6. In your case directory run `blockMesh`
 
+Contact: hugo.massey@ucdconnect.ie
 
 ## OpenFOAM case files
 
