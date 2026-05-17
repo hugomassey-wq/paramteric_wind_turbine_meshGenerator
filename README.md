@@ -26,7 +26,7 @@ Usage Instructions
 5. Run all cells — writes `blockMeshDict` to your specified OpenFOAM case directory
 6. In your case directory run `blockMesh`
 
-Contact: hugo.massey@ucdconnect.ie
+Contact: hugo.massey@ucdconnect.ie // hugomassey10@gmail.com
 
 ## OpenFOAM case files
 
